@@ -1,0 +1,774 @@
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCO Ajuda Humanitária</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      padding: 20px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-container {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 10px 20px;
+      background-color: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .header-img {
+      max-height: 70px;
+      max-width: 200px;
+      object-fit: contain;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #202642;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .org-chart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-width: 1350px;
+    }
+
+    .top-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .sub-command-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .branches {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      position: relative;
+      padding-top: 20px;
+      gap: 15px;
+    }
+
+    .branches::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background-color: #333;
+    }
+
+    .top-connector {
+      width: 2px;
+      height: 20px;
+      background-color: #333;
+      margin: 0 auto;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .column::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      width: 2px;
+      height: 20px;
+      background-color: #333;
+    }
+
+    .sub-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      width: 100%;
+      position: relative;
+      padding-left: 12px;
+      border-left: 2px solid #333;
+    }
+
+    .sub-group {
+      margin-left: 12px;
+      border-left: 2px solid #333;
+      padding-left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .node-card {
+      display: flex;
+      align-items: stretch;
+      background-color: #8faadc;
+      border: 1px solid #2f5597;
+      border-radius: 4px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.15);
+      transition: background-color 0.3s, color 0.3s;
+      width: 100%;
+      position: relative;
+    }
+
+    .node-card.header-card {
+      background-color: #202642;
+      color: white;
+    }
+
+    .node-card.header-card [contenteditable] {
+      color: white;
+      font-weight: bold;
+    }
+
+    .node-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 8px;
+    }
+
+    .node-content {
+      font-size: 11px;
+      font-weight: bold;
+      outline: none;
+      word-break: break-word;
+      min-height: 18px;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+    }
+
+    .node-content:focus, .qth-input:focus {
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+    }
+
+    .qth-box {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .qth-label {
+      font-size: 8px;
+      font-weight: bold;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .qth-input {
+      font-size: 10px;
+      outline: none;
+      min-height: 14px;
+      word-break: break-word;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      padding: 1px 3px;
+    }
+
+    .action-btn {
+      background: rgba(0, 0, 0, 0.15);
+      border: none;
+      border-left: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+    }
+
+    .action-btn:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .add-btn {
+      background: rgba(40, 167, 69, 0.7);
+      color: white;
+      font-weight: bold;
+    }
+    .add-btn:hover { background: #218838; }
+
+    .delete-btn {
+      background: rgba(220, 53, 69, 0.7);
+      color: white;
+    }
+    .delete-btn:hover { background: #c82333; }
+
+    .color-picker {
+      display: none;
+      position: absolute;
+      right: -130px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 4px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      z-index: 10;
+      gap: 4px;
+    }
+
+    .color-picker.active {
+      display: flex;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid #888;
+      display: inline-block;
+    }
+
+    .bg-verde { background-color: #92d050 !important; color: #000 !important; }
+    .bg-amarelo { background-color: #ffc000 !important; color: #000 !important; }
+    .bg-vermelho { background-color: #ff0000 !important; color: #fff !important; }
+    .bg-azul { background-color: #2f5597 !important; color: #fff !important; }
+    .bg-preto { background-color: #1a1a1a !important; color: #fff !important; }
+    .bg-cinza { background-color: #7f7f7f !important; color: #fff !important; }
+
+    .footer-legend {
+      margin-top: 30px;
+      padding: 12px 20px;
+      background-color: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .reset-btn {
+      margin-top: 15px;
+      padding: 8px 16px;
+      background-color: #d9534f;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    
+    .reset-btn:hover {
+      background-color: #c9302c;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-container">
+    <a href="https://ibb.co/WNNH4bJj" target="_blank"><img src="https://i.ibb.co/XffWrhRM/BPR.png" alt="BPR" border="0" class="header-img"></a>
+    <div class="header-title">SCO AJUDA HUMANITÁRIA</div>
+    <a href="https://ibb.co/svwgqCNC" target="_blank"><img src="https://i.ibb.co/99TpWh1h/Whats-App-Image-2026-08-20-at-13-28-11.jpg" alt="Logo Direita" border="0" class="header-img"></a>
+  </header>
+
+  <div class="org-chart" id="org-chart-tree">
+    <div class="top-section">
+      <div class="node-card header-card" style="width: 260px;" data-id="cmd-main">
+        <div class="node-container">
+          <div class="node-content" contenteditable="true">COMANDO DO INCIDENTE</div>
+        </div>
+        <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+        <div class="color-picker">
+          <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div>
+          <div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div>
+          <div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div>
+          <div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div>
+          <div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div>
+          <div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+        </div>
+      </div>
+
+      <div class="sub-command-group">
+        <div class="node-card" style="width: 160px;">
+          <div class="node-container"><div class="node-content" contenteditable="true">OFF. DE INFORMAÇÃO PÚBLICA</div></div>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+        <div class="node-card" style="width: 160px;">
+          <div class="node-container"><div class="node-content" contenteditable="true">OFF. DE SEGURANÇA</div></div>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+        <div class="node-card" style="width: 160px;">
+          <div class="node-container"><div class="node-content" contenteditable="true">OFF. DE LIGAÇÃO</div></div>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-connector"></div>
+
+    <div class="branches">
+      
+      <!-- 1. OPERAÇÕES -->
+      <div class="column">
+        <div class="node-card header-card">
+          <div class="node-container"><div class="node-content" contenteditable="true">LOGÍSTICA</div></div>
+          <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+        <div class="sub-tree">
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">ACV</div></div>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">ÁREA DE ESPERA</div></div>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          
+          <!-- GRUPO -->
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">GRUPO</div></div>
+            <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="sub-group">
+            <div class="node-card">
+              <div class="node-container"><div class="node-content" contenteditable="true">FORÇA-TAREFA</div></div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+            
+            
+          </div>
+
+          <!-- DIVISÃO -->
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">DIVISÃO</div></div>
+            <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="sub-group">
+            <div class="node-card">
+              <div class="node-container"><div class="node-content" contenteditable="true">FORÇA-TAREFA</div></div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+            
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PLANEJAMENTO -->
+      <div class="column">
+        <div class="node-card header-card">
+          <div class="node-container"><div class="node-content" contenteditable="true">PLANEJAMENTO</div></div>
+          <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+        <div class="sub-tree">
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">UNID. DE RECURSOS</div></div>
+            <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">UNID. DE SITUAÇÃO</div></div>
+            <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">UNID. DE DOCUMENTAÇÃO</div></div>
+            <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          
+          
+          
+        </div>
+      </div>
+
+      <!-- 3. LOGÍSTICA -->
+      <div class="column">
+        <div class="node-card header-card">
+          <div class="node-container"><div class="node-content" contenteditable="true">OPERAÇÕES</div></div>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+        <div class="sub-tree">
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">PARAMÉDICOS</div></div>
+            <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="node-card bg-vermelho">
+              <div class="node-container">
+                <div class="node-content" contenteditable="true">AMBULANCIA 0706</div>
+                <div class="qth-box"><span class="qth-label">QTH de empenho:</span><div class="qth-input" contenteditable="true"></div></div>
+              </div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+
+            <div class="node-card bg-verde">
+              <div class="node-container">
+                <div class="node-content" contenteditable="true">AMBULANCIA 1667</div>
+                <div class="qth-box"><span class="qth-label">QTH de empenho:</span><div class="qth-input" contenteditable="true"></div></div>
+              </div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+
+            <div class="node-card bg-verde">
+              <div class="node-container">
+                <div class="node-content" contenteditable="true">VTR CRETA 6565</div>
+                <div class="qth-box"><span class="qth-label">QTH de empenho:</span><div class="qth-input" contenteditable="true"></div></div>
+              </div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">tÁTICO&nbsp;</div></div>
+            <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="node-card bg-verde">
+              <div class="node-container">
+                <div class="node-content" contenteditable="true">tÁTICO&nbsp; - CDC</div>
+                <div class="qth-box"><span class="qth-label">QTH de empenho:</span><div class="qth-input" contenteditable="true"></div></div>
+              </div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+
+            <div class="node-card bg-verde">
+              <div class="node-container">
+                <div class="node-content" contenteditable="true">tÁTICO - RONDA</div>
+                <div class="qth-box"><span class="qth-label">QTH de empenho:</span><div class="qth-input" contenteditable="true"></div></div>
+              </div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+
+            <div class="node-card bg-verde">
+              <div class="node-container">
+                <div class="node-content" contenteditable="true">tÁTICO - APOIO</div>
+                <div class="qth-box"><span class="qth-label">QTH de empenho:</span><div class="qth-input" contenteditable="true"></div></div>
+              </div>
+              <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+              <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+              <div class="color-picker">
+                <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ADM/FINANÇAS -->
+      <div class="column">
+        <div class="node-card header-card">
+          <div class="node-container"><div class="node-content" contenteditable="true">ADM/FINANÇAS</div></div>
+          <button class="action-btn add-btn" onclick="addUnit(this)" title="Adicionar Unidade">+</button>
+          <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+          <div class="color-picker">
+            <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+          </div>
+        </div>
+        <div class="sub-tree">
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">UNID. DE TEMPO</div></div>
+            <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">UNID. DE PROVEDORIA</div></div>
+            <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+          <div class="node-card">
+            <div class="node-container"><div class="node-content" contenteditable="true">UNID. DE CUSTOS</div></div>
+            <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+            <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+            <div class="color-picker">
+              <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div><div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div><div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div><div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div><div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div><div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer-legend">
+    <div class="legend-item"><span class="dot bg-vermelho"></span><span>J10 / Em atuação / Ocupada</span></div>
+    <div class="legend-item"><span class="dot bg-amarelo"></span><span>J9 / Deslocando</span></div>
+    <div class="legend-item"><span class="dot bg-verde"></span><span>J1 / Disponível</span></div>
+    <div class="legend-item"><span class="dot bg-azul"></span><span>Comando</span></div>
+    <div class="legend-item"><span class="dot bg-cinza"></span><span>Adm</span></div>
+  </footer>
+
+  <button class="reset-btn" onclick="clearData()">Resetar Organograma para Todos</button>
+
+  <!-- FIREBASE DE TEMPO REAL -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY_AQUI",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      databaseURL: "https://SEU_PROJETO-default-rtdb.firebaseio.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "123456789",
+      appId: "SEU_APP_ID"
+    };
+
+    let db = null;
+    let orgRef = null;
+    let isUpdatingFromRemote = false;
+
+    if (firebaseConfig.apiKey !== "SUA_API_KEY_AQUI") {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      orgRef = db.ref('organograma_sco_v1');
+    }
+
+    function togglePicker(btn) {
+      document.querySelectorAll('.color-picker').forEach(picker => {
+        if (picker !== btn.nextElementSibling) picker.classList.remove('active');
+      });
+      btn.nextElementSibling.classList.toggle('active');
+    }
+
+    function setColor(element, colorClass) {
+      const card = element.closest('.node-card');
+      card.classList.remove('bg-verde', 'bg-amarelo', 'bg-vermelho', 'bg-azul', 'bg-preto', 'bg-cinza');
+      card.classList.add(colorClass);
+      element.parentElement.classList.remove('active');
+      saveData();
+    }
+
+    function addUnit(btn) {
+      const parentCard = btn.closest('.node-card');
+      let subGroup = parentCard.nextElementSibling;
+
+      if (!subGroup || !subGroup.classList.contains('sub-group')) {
+        subGroup = parentCard.parentElement.querySelector('.sub-tree');
+      }
+
+      if (!subGroup) return;
+
+      const newCard = document.createElement('div');
+      newCard.className = 'node-card';
+      newCard.innerHTML = `
+        <div class="node-container">
+          <div class="node-content" contenteditable="true">NOVA UNIDADE</div>
+          <div class="qth-box">
+            <span class="qth-label">QTH de empenho:</span>
+            <div class="qth-input" contenteditable="true"></div>
+          </div>
+        </div>
+        <button class="action-btn delete-btn" onclick="removeUnit(this)" title="Excluir">🗑️</button>
+        <button class="action-btn" onclick="togglePicker(this)">🎨</button>
+        <div class="color-picker">
+          <div class="dot bg-verde" onclick="setColor(this, 'bg-verde')"></div>
+          <div class="dot bg-amarelo" onclick="setColor(this, 'bg-amarelo')"></div>
+          <div class="dot bg-vermelho" onclick="setColor(this, 'bg-vermelho')"></div>
+          <div class="dot bg-azul" onclick="setColor(this, 'bg-azul')"></div>
+          <div class="dot bg-preto" onclick="setColor(this, 'bg-preto')"></div>
+          <div class="dot bg-cinza" onclick="setColor(this, 'bg-cinza')"></div>
+        </div>
+      `;
+
+      subGroup.appendChild(newCard);
+      saveData();
+    }
+
+    function removeUnit(btn) {
+      if (confirm('Deseja excluir esta unidade?')) {
+        const card = btn.closest('.node-card');
+        card.remove();
+        saveData();
+      }
+    }
+
+    function saveData() {
+      if (isUpdatingFromRemote) return;
+      const treeHtml = document.getElementById('org-chart-tree').innerHTML;
+
+      if (orgRef) {
+        orgRef.set({ html: treeHtml });
+      } else {
+        localStorage.setItem('sco_tree_local', treeHtml);
+      }
+    }
+
+    if (orgRef) {
+      orgRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (!data || !data.html) return;
+
+        isUpdatingFromRemote = true;
+        if (!document.activeElement || document.activeElement.tagName === 'BODY') {
+          document.getElementById('org-chart-tree').innerHTML = data.html;
+        }
+        isUpdatingFromRemote = false;
+      });
+    } else {
+      window.addEventListener('DOMContentLoaded', () => {
+        const localData = localStorage.getItem('sco_tree_local');
+        if (localData) {
+          document.getElementById('org-chart-tree').innerHTML = localData;
+        }
+      });
+    }
+
+    function clearData() {
+      if (confirm('Deseja resetar o organograma para o estado inicial para todos?')) {
+        if (orgRef) {
+          orgRef.remove();
+        } else {
+          localStorage.removeItem('sco_tree_local');
+        }
+        location.reload();
+      }
+    }
+
+    document.addEventListener('input', function(e) {
+      if (e.target.matches('.node-content') || e.target.matches('.qth-input')) {
+        saveData();
+      }
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.matches('.action-btn') && !e.target.matches('.dot')) {
+        document.querySelectorAll('.color-picker').forEach(p => p.classList.remove('active'));
+      }
+    });
+  </script>
+
+</body></html>
